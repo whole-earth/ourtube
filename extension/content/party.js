@@ -1,8 +1,9 @@
-import { avatar, el, icon, send } from './ui.js';
+import { avatar, button, el, icon, send } from './ui.js';
 import { dialog } from './dialog.js';
 
-export function openParty(party) {
+export function openParty(party, back) {
   const { content, signal } = dialog('Watch Party with ' + party.friend.display_name, party.title);
+  if (back) content.append(button('All messages', back, 'light'));
   content.append(partyChat(party, signal));
 }
 

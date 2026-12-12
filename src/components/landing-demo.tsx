@@ -1,35 +1,64 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { videos } from '@/lib/demo';
+import { useEffect, useRef, useState } from 'react';
+import { videos, party, shares } from '@/lib/demo';
+import { Icon } from './landing-icon';
 import styles from './landing-demo.module.css';
 
 type Video = (typeof videos)[number];
+type Thread = { draft: string; replies: string[] };
 
-function Thumbnail({ video }: { video: Video }) {
+function Avatar({ friend }: { friend: string }) {
   return (
     <span
-      className={styles.thumbnail}
-      style={{ backgroundImage: `url(/demo/${video.art}.webp)` }}
+      aria-hidden="true"
+      className={styles.avatar}
+      style={{ backgroundImage: `url(/demo/avatars/${friend.toLowerCase()}.webp)` }}
     />
   );
 }
 
-function Conversation({ video }: { video: Video }) {
-  const [messages, setMessages] = useState([video.reply]);
-  const [draft, setDraft] = useState('');
+function Thumbnail({ video, pinned = false }: { video: Video; pinned?: boolean }) {
+  return (
+    <span className={styles.thumbnail} style={{ backgroundImage: `url(/demo/${video.art}.webp)` }}>
+      {pinned && (
+        <span className={styles.pin}>
+          <Avatar friend={video.friend} />
+          {video.friend}
+        </span>
+      )}
+    </span>
+  );
+}
+
+function Conversation({
+  video,
+  thread,
+  update,
+}: {
+  video: Video;
+  thread: Thread;
+  update: (thread: Thread) => void;
+}) {
+  const { draft, replies } = thread;
   const log = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [replies]);
   return (
     <div className={styles.conversation}>
       <div
-        ref={log}
         className={styles.log}
         role="log"
         aria-label={`Conversation with ${video.friend}`}
+        ref={log}
       >
-        <div>{video.note}</div>
-        {messages.map((message, index) => (
-          <div key={index} className={styles.mine}>
+        <div className={styles.received}>
+          <Avatar friend={video.friend} />
+          <span>{video.note}</span>
+        </div>
+        {replies.map((message, index) => (
+          <div key={index} className={styles.mine} dir="auto">
             {message}
           </div>
         ))}
@@ -37,100 +66,169 @@ function Conversation({ video }: { video: Video }) {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (!draft.trim()) return;
-          setMessages([...messages, draft.trim()]);
-          setDraft('');
-          requestAnimationFrame(() => {
-            if (log.current) log.current.scrollTop = log.current.scrollHeight;
-          });
+          if (draft.trim()) update({ draft: '', replies: [...replies, draft.trim()] });
+          e.currentTarget.querySelector('input')?.focus({ preventScroll: true });
         }}
       >
         <input
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => update({ ...thread, draft: e.target.value })}
           maxLength={180}
           aria-label={`Message ${video.friend} about ${video.title}`}
           placeholder={`Message ${video.friend}…`}
         />
         <button disabled={!draft.trim()} aria-label={`Send message to ${video.friend}`}>
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 20V4m-7 7 7-7 7 7" />
-          </svg>
+          <Icon name="send" size={16} />
         </button>
       </form>
     </div>
   );
 }
 
-function Share({ video }: { video: Video }) {
+export function LandingDemo() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [selected, setSelected] = useState<Video | null>(null);
+  const [threads, setThreads] = useState<Record<string, Thread>>(() =>
+    Object.fromEntries(
+      videos.map((video) => [
+        video.art,
+        { draft: '', replies: video === party ? [party.reply] : [] },
+      ]),
+    ),
+  );
+  function open(video: Video | null) {
+    setSelected(video);
+    if (!dialog.current?.open) dialog.current?.showModal();
+    requestAnimationFrame(() =>
+      dialog.current
+        ?.querySelector<HTMLElement>(video ? 'input' : 'nav button')
+        ?.focus({ preventScroll: true }),
+    );
+  }
+  function conversation(video: Video) {
+    return (
+      <Conversation
+        video={video}
+        thread={threads[video.art]}
+        update={(thread) => setThreads((current) => ({ ...current, [video.art]: thread }))}
+      />
+    );
+  }
+  function latest(video: Video) {
+    const reply = threads[video.art].replies.at(-1);
+    return reply ? 'You · ' + reply : video.note;
+  }
   return (
-    <article>
-      <button
-        className={styles.video}
-        onClick={() => dialog.current?.showModal()}
-        aria-label={`Message ${video.friend} about ${video.title}`}
-      >
-        <Thumbnail video={video} />
-        <strong>{video.title}</strong>
-        <span className={styles.note}>
-          <b>{video.friend}</b>
-          {video.note}
-        </span>
-      </button>
-      <dialog ref={dialog} className={styles.thread} aria-label={`Replies to ${video.title}`}>
+    <figure className={styles.demo} id="demo" aria-label="Interactive demo">
+      <section className={styles.panel}>
         <header>
-          <strong>{video.friend}</strong>
-          <button onClick={() => dialog.current?.close()} aria-label="Close message preview">
-            ×
+          <h2>
+            <Icon name="friends" size={22} />
+            From your friends
+          </h2>
+          <button className={styles.messages} onClick={() => open(null)}>
+            <Icon name="chat" size={16} />
+            Messages
           </button>
         </header>
-        <Thumbnail video={video} />
-        <h3>{video.title}</h3>
-        <Conversation video={video} />
-        <small>Demo messages stay on this page.</small>
-      </dialog>
-    </article>
-  );
-}
-
-export function LandingDemo() {
-  const party = videos[3];
-  return (
-    <figure className={styles.demo} id="demo">
-      <header>
-        <h2>From your friends</h2>
-        <span>Interactive demo</span>
-      </header>
-      <div className={styles.grid}>
-        {videos.slice(0, 3).map((video) => (
-          <Share key={video.art} video={video} />
-        ))}
-      </div>
-      <section className={styles.party}>
-        <Thumbnail video={party} />
-        <div className={styles.pick}>
-          <p>
-            Watch Party <span>with {party.friend}</span>
-          </p>
-          <h3>{party.title}</h3>
-          <small>{party.reason}</small>
+        <div className={styles.grid}>
+          {shares.map((video) => (
+            <button
+              key={video.art}
+              className={styles.video}
+              onClick={() => open(video)}
+              aria-label={`Message ${video.friend} about ${video.title}`}
+            >
+              <Thumbnail video={video} pinned />
+              <strong>{video.title}</strong>
+              <span className={styles.note}>
+                <Icon name="chat" size={15} />
+                <span>{latest(video)}</span>
+              </span>
+            </button>
+          ))}
         </div>
-        <Conversation video={party} />
+      </section>
+      <section className={styles.panel}>
+        <header>
+          <h2>
+            <Icon name="party" size={22} />
+            Watch Party
+          </h2>
+          <button
+            className={styles.with}
+            onClick={() => open(party)}
+            aria-label={`Open Watch Party chat with ${party.friend}`}
+          >
+            <Avatar friend={party.friend} />
+            With {party.friend}
+            <Icon name="arrow" size={15} />
+          </button>
+        </header>
+        <div className={styles.party}>
+          <button className={styles.pick} onClick={() => open(party)}>
+            <Thumbnail video={party} />
+            <span>
+              <strong>{party.title}</strong>
+              <small>{party.reason}</small>
+            </span>
+          </button>
+          {conversation(party)}
+        </div>
       </section>
       <figcaption>
-        Open a video to reply. These are sample conversations, visible only to you.
+        <Icon name="lock" size={13} />
+        Interactive demo · Messages stay on this page.
       </figcaption>
+      <dialog
+        ref={dialog}
+        onClose={() => setSelected(null)}
+        className={styles.thread}
+        aria-label={selected ? `Replies to ${selected.title}` : 'Messages'}
+      >
+        <header>
+          {selected ? (
+            <>
+              <button onClick={() => open(null)} aria-label="All messages">
+                <Icon name="back" />
+              </button>
+              <Avatar friend={selected.friend} />
+              <strong>{selected.friend}</strong>
+            </>
+          ) : (
+            <h2>Messages</h2>
+          )}
+          <button onClick={() => dialog.current?.close()} aria-label="Close message preview">
+            <Icon name="close" />
+          </button>
+        </header>
+        {selected ? (
+          <>
+            <div className={styles.context}>
+              <Thumbnail video={selected} />
+              <strong>{selected.title}</strong>
+            </div>
+            {conversation(selected)}
+          </>
+        ) : (
+          <nav aria-label="Video conversations">
+            {videos.map((video) => (
+              <button key={video.art} onClick={() => open(video)}>
+                <Avatar friend={video.friend} />
+                <span>
+                  <strong>
+                    {video.friend}
+                    {video === party && ' · Watch Party'}
+                  </strong>
+                  <small>{latest(video)}</small>
+                </span>
+                <Thumbnail video={video} />
+              </button>
+            ))}
+          </nav>
+        )}
+        <small>Demo messages stay on this page.</small>
+      </dialog>
     </figure>
   );
 }

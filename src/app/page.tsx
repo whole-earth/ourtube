@@ -1,3 +1,4 @@
+import { Icon } from '@/components/landing-icon';
 import Link from 'next/link';
 import { Brand } from '@/components/brand';
 import { LandingDemo } from '@/components/landing-demo';
@@ -10,18 +11,21 @@ const guide = repository + '/blob/main/docs/setup-status.md';
 
 const features = [
   [
+    'friends',
     'See who watched',
-    'A small avatar on a thumbnail shows which friends have seen the video. Click it to start a private conversation.',
+    'Look for a friend’s photo on a YouTube thumbnail. Select it to start a private chat.',
   ],
   [
-    'Send a video',
-    'Choose Send beside the YouTube controls, pick a friend and add a note. They can reply from Home or beside the player.',
+    'send',
+    'Share a video',
+    'Choose Send beside the player, pick a friend and add a note. They can reply from YouTube Home.',
   ],
   [
-    'Start a Watch Party',
-    'Get a pick based on videos you both watched. Chat as you watch, with each of you in control of playback.',
+    'party',
+    'Watch together',
+    'Opt in with a friend to get a Watch Party pick. Chat as you watch, each at your own pace.',
   ],
-];
+] as const;
 
 export default function Home() {
   return (
@@ -36,7 +40,7 @@ export default function Home() {
           <a href="#privacy">Privacy</a>
         </nav>
         <Link href={project ? '/app' : '#setup-title'} className={styles.setup}>
-          {project ? 'Friends' : 'Set up locally'} <span aria-hidden="true">↗</span>
+          {project ? 'Friends' : 'Set up locally'} <Icon name="arrow" size={16} />
         </Link>
       </header>
       <main>
@@ -44,51 +48,42 @@ export default function Home() {
           <h1>
             YouTube, <em>with friends.</em>
           </h1>
-          <p>See who’s watched, share videos and chat with friends directly on YouTube.</p>
+          <p>A Chrome extension for sharing videos and chatting right on YouTube.</p>
           <div className={styles.actions}>
             <a href={project ? '/app?view=settings' : archive} className={styles.primary}>
-              {!project && (
-                <svg
-                  width="17"
-                  height="17"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.9"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
-                </svg>
-              )}
+              {!project && <Icon name="download" size={17} />}
               {project ? 'Get started' : 'Download source'}
             </a>
             <a href={repository}>
-              View on GitHub <span aria-hidden="true">↗</span>
+              View on GitHub <Icon name="arrow" size={16} />
             </a>
           </div>
         </section>
         <LandingDemo />
         <section id="features" className={styles.features}>
-          {features.map(([title, copy], i) => (
-            <div key={title}>
-              <small>0{i + 1}</small>
-              <h2>{title}</h2>
-              <p>{copy}</p>
-            </div>
-          ))}
+          <h2>How it works</h2>
+          <ol>
+            {features.map(([icon, title, copy]) => (
+              <li key={title}>
+                <h3>
+                  <Icon name={icon} size={19} />
+                  {title}
+                </h3>
+                <p>{copy}</p>
+              </li>
+            ))}
+          </ol>
         </section>
         <section className={styles.info} id="privacy">
           <h2>Private by default.</h2>
           <div>
             <p>
-              Sending a video works with tracking off. Choose separately whether to save watches,
-              show matches to friends or get recommendations.
+              Share videos with tracking off. You choose whether to save watch history, show matches
+              to friends or get recommendations.
             </p>
             <p>
-              Watch Party recommendations require both friends to opt in. Only shared titles,
-              channels and video IDs go to OpenAI for search. Your conversations stay out of it.
+              When you both opt in, Watch Party sends shared video titles, channels and IDs to
+              OpenAI for search. Your messages stay private.
             </p>
           </div>
         </section>
@@ -112,13 +107,13 @@ export default function Home() {
               </p>
             )}
             <a className={styles.guide} href={guide}>
-              Setup guide ↗
+              Setup guide <Icon name="arrow" size={15} />
             </a>
           </div>
         </section>
       </main>
       <footer className={styles.footer}>
-        <span>Built at Supabase Builder Day NYC, a 90-minute hackathon.</span>
+        <span>Built in 90 minutes at Supabase Builder Day NYC.</span>
         <nav aria-label="Footer">
           <a href={repository + '/blob/main/docs/working-with-agents.md'}>Build notes</a>
           <a href={repository}>GitHub</a>

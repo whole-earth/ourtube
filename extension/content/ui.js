@@ -1,3 +1,4 @@
+import { paths } from '../../shared/icons.js';
 import theme from '../../shared/theme.css';
 import css from './ui.css';
 import partyCss from './party.css';
@@ -81,15 +82,6 @@ export function preview(id, title, subtitle) {
 }
 export const openFriends = () => send({ type: 'OPEN_APP', view: 'friends' });
 
-const paths = {
-  send: 'M21 3 3 10l7 3 3 8 8-18ZM10 13 21 3',
-  party:
-    'M20 11.5a8 8 0 0 1-8.5 8A10 10 0 0 1 8 19l-5 1.5 1.5-5a8.5 8.5 0 1 1 15.5-4ZM10 8l5 3.5-5 3.5Z',
-  chat: 'M20 11.5a8 8 0 0 1-8.5 8A10 10 0 0 1 8 19l-5 1.5 1.5-5a8.5 8.5 0 1 1 15.5-4ZM8 10h8m-8 4h5',
-  next: 'm9 5 7 7-7 7',
-  previous: 'm15 5-7 7 7 7',
-  close: 'm6 6 12 12M18 6 6 18',
-};
 export function icon(name) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');

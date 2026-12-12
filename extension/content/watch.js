@@ -49,7 +49,7 @@ export function mountWatch(target, id, { shareId, partyId }) {
         const party = parties.find((p) => p.id === partyId && p.youtube_id === id);
         if (!party) throw new Error('Unavailable');
         const reopen = iconButton(
-          'party',
+          'partyChat',
           'Watch Party',
           () => openParty(party),
           'round party-open',

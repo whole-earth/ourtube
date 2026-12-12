@@ -1,6 +1,6 @@
 // Render the actual content script with local thumbnails and fixed sample data.
 // All browser requests are fulfilled locally, including thumbnail URLs.
-import { videos } from '../src/lib/demo.ts';
+import { videos, shares as samples, party as pick } from '../src/lib/demo.ts';
 import { chromium, expect } from '@playwright/test';
 import { build } from 'esbuild';
 import { mkdir } from 'node:fs/promises';
@@ -11,15 +11,18 @@ const { outputFiles } = await build({
   write: false,
   loader: { '.css': 'text' },
 });
-const shares = videos.slice(0, 3).map(({ art, friend, title, note }, index) => ({
+const shares = samples.map(({ art, friend, title, note }, index) => ({
   id: 'share-' + index,
   youtube_id: art.padEnd(11, '_'),
   title,
   note,
-  sender: { id: 'demo' + index, display_name: friend },
+  sender: {
+    id: 'demo' + index,
+    display_name: friend,
+    avatar_url: `https://yt3.ggpht.com/${friend.toLowerCase()}.webp`,
+  },
   created_at: new Date(Date.UTC(2026, 11, 10 - index, 12)).toISOString(),
 }));
-const pick = videos[3];
 const party = {
   id: 'party',
   youtube_id: pick.art.padEnd(11, '_'),
@@ -64,6 +67,12 @@ try {
       return route.fulfill({
         contentType: 'text/html',
         body: '<html dark><body style="margin:0;background:#0f0f0f"><ytd-browse><div id="primary"></div></ytd-browse></body>',
+      });
+    const profile = shares.find(({ sender }) => sender.avatar_url === route.request().url());
+    if (profile)
+      return route.fulfill({
+        path: `public/demo/avatars/${profile.sender.display_name.toLowerCase()}.webp`,
+        contentType: 'image/webp',
       });
     const video = videos.find(({ art }) => pathname === `/vi/${art.padEnd(11, '_')}/mqdefault.jpg`);
     if (host === 'i.ytimg.com' && video)

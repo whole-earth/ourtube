@@ -20,27 +20,23 @@ function inboxCard(share) {
   const article = el('article', undefined, 'card');
   const link = videoLink(share, share.id);
   const sender = share.sender || { id: share.sender_id, display_name: share.sender_name };
-  const byline = el('div', undefined, 'byline');
-  byline.append(avatar(sender), el('span', sender.display_name));
-  if (share.created_at) {
-    const stamp = el(
-      'time',
-      new Date(share.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
-    );
-    stamp.dateTime = share.created_at;
-    byline.append(stamp);
-  }
-  link.setAttribute('aria-label', `${share.title} from ${sender.display_name}`);
-  const title = el('strong', share.title);
-  const replies = iconButton(
-    'chat',
-    `Replies to ${share.title}`,
-    () => openChat(share.sender, share.youtube_id, share.id),
-    'reply',
-  );
-  byline.append(replies);
-  article.append(link, byline, title);
-  if (share.note) article.append(el('p', share.note));
+  const name = sender.display_name || 'Friend';
+  const reply = () => openChat(share.sender, share.youtube_id, share.id);
+  const media = el('div', undefined, 'media');
+  const pin = button(undefined, reply, 'sender-pin');
+  pin.append(avatar(sender), el('span', name));
+  pin.setAttribute('aria-label', `Reply to ${name} about ${share.title}`);
+  pin.title = share.created_at
+    ? `Sent by ${name} · ${new Date(share.created_at).toLocaleDateString()}`
+    : name;
+  link.setAttribute('aria-label', `${share.title} from ${name}`);
+  media.append(link, pin);
+  const title = el('a', share.title, 'share-title');
+  title.href = link.href;
+  const replies = button(undefined, reply, 'reply');
+  replies.setAttribute('aria-label', `Replies to ${share.title}`);
+  replies.append(icon('chat'), el('span', share.note || 'Reply'));
+  article.append(media, title, replies);
   return article;
 }
 
@@ -68,10 +64,11 @@ function partyCard(p, signal) {
   return article;
 }
 
-function shelf(title, items, first) {
+function shelf(title, items, first, symbol) {
   const shelf = el('section', undefined, 'shelf');
   const header = el('header');
   const heading = el('h3', title);
+  heading.prepend(icon(symbol));
   header.append(heading);
   if (first) {
     const inbox = button('Messages', openMessages, 'messages-link');
@@ -112,7 +109,7 @@ export function home(host, box, notify) {
     for (const row of rows.values()) row.dispose();
     rows.clear();
   }
-  function updateShelf(title, data, card, first) {
+  function updateShelf(title, data, card, first, symbol) {
     const key = JSON.stringify([data, first]);
     const old = rows.get(title);
     if (old?.key === key) return;
@@ -124,6 +121,7 @@ export function home(host, box, notify) {
       title,
       data.map((item) => card(item, controller.signal)),
       first,
+      symbol,
     );
     if (first) sections.prepend(row.shelf);
     else sections.append(row.shelf);
@@ -148,8 +146,8 @@ export function home(host, box, notify) {
       const pairs = parties.filter((p) => p.friend);
       host.hidden = !shares.length && !pairs.length;
       notify('');
-      updateShelf('From your friends', shares, inboxCard, true);
-      updateShelf('Watch Party', pairs, partyCard, !shares.length);
+      updateShelf('From your friends', shares, inboxCard, true, 'friends');
+      updateShelf('Watch Party', pairs, partyCard, !shares.length, 'party');
     } catch (error) {
       notify(error.message);
     } finally {

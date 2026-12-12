@@ -60,7 +60,11 @@ try {
               ? [{ ...friend, user_id: 'b', youtube_id: 'abcdefghijk' }]
               : [],
           },
-          INBOX: { shares: [{ ...share, sender_name: 'Alex' }] },
+          INBOX: {
+            shares: [
+              { ...share, sender: { ...friend, avatar_url: 'https://yt3.ggpht.com/avatar.webp' } },
+            ],
+          },
           PARTIES: {
             parties: [
               {
@@ -107,6 +111,21 @@ try {
   await expect(host).toHaveCount(1);
   await expect(host.getByText('From your friends')).toBeVisible();
   await expect(host.getByText('Watch Party')).toBeVisible();
+  const sender = host.getByRole('button', {
+    name: 'Reply to Alex about A night at the observatory',
+  });
+  await expect(sender.locator('img')).toBeVisible();
+  await expect(host.getByRole('link', { name: /observatory from Alex/ })).toHaveAttribute(
+    'href',
+    /ourtube_share=thread/,
+  );
+  for (const action of [sender, btn('Replies to A night at the observatory')]) {
+    await action.click();
+    await expect(page.getByRole('dialog').getByText('Video replies')).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('Look up!')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page).toHaveURL('https://www.youtube.com/');
+  }
   const party = host.getByRole('textbox', { name: 'Party message to Alex' });
   await expect(host.getByText('Tonight?')).toBeVisible();
   await party.fill('    ');
@@ -121,6 +140,12 @@ try {
   await btn('Send party message').click();
   await expect(host.getByText('At eight!')).toBeVisible();
   await expect(party).toHaveValue('');
+  await btn('Messages').click();
+  await btn('A night at the observatory With Alex').click();
+  await expect(page.getByRole('dialog').getByText('At eight!')).toBeVisible();
+  await btn('All messages').click();
+  await expect(page.getByRole('dialog').getByText('Direct messages')).toBeVisible();
+  await page.keyboard.press('Escape');
   const partyUrl = await host
     .getByRole('link', { name: /Watch .* with Alex/ })
     .getAttribute('href');

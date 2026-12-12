@@ -24,7 +24,7 @@ The extension is plain DOM/JavaScript; the website is React. Shared tokens are s
 
 ## Landing page
 
-The landing page explains watch matches, private sharing and recommendations. Its demo uses fictional messages and cropped video stills. Messages stay on the page. With blank Supabase settings, the demo offers source and local setup. On a configured site, Get started opens `/app?view=settings`. The source archive links to GitHub. The separate `/extension.zip` download is for unpacked installation in Chrome Developer mode.
+The landing page explains watch matches, private sharing and recommendations. Its demo uses fictional conversations, generated profile photos and cropped video stills. Messages and drafts stay on the page. Opening a video or selecting it from Messages shows the same conversation. With blank Supabase settings, the demo offers source and local setup. On a configured site, Get started opens `/app?view=settings`. The source archive links to GitHub. The separate `/extension.zip` download is for unpacked installation in Chrome Developer mode.
 
 ## Friends page
 
@@ -77,14 +77,14 @@ A video opened from an inbox share carries `ourtube_share=<share UUID>`. After v
 
 Messages poll every eight seconds while the panel is open and the tab visible. No unread count, typing indicator, push notifications, read receipts, or delivery guarantees beyond successful database writes are implemented.
 
-## YouTube homepage: ONE container
+## YouTube homepage
 
 - Inbox nonempty / Watch Party empty: show only **From your friends**.
 - Inbox empty / Watch Party nonempty: show only **Watch Party**.
-- Both nonempty: stack Inbox above Watch Party within the SAME parent container.
+- Both nonempty: show separate, labeled panels for **From your friends** and **Watch Party** in one shadow root.
 - Both empty: hide the entire container. Thumbnail badges still operate.
 
-Inbox cards show thumbnail, title, sender, and sender's note. Click opens the video with its reply thread. The chat icon opens replies without navigating away. Up to 12 recent received shares are shown. Watch Party cards show thumbnail, title, the friend it's for, a short reason, a clickable recommendation source, and a friend pill for messaging. The carousel shows up to 12 recent recommendations, one at a time. Reply directly in the card or open the video to continue the same chat. A chat button reopens it on the video. Only the newest 50 party messages load. The visible conversation checks for updates every eight seconds. Direct messages and videos sent separately never populate this chat. Revoking either participant’s consent hides the conversation. Removing the friendship deletes it. No dismiss/archive flow exists yet.
+Inbox cards pin the sender’s photo and name to the lower left of the thumbnail. The image and title open the video with its reply thread. The sender chip and note open replies without navigating away. Up to 12 recent received shares are shown. Watch Party cards show thumbnail, title, the friend it's for, a short reason, a clickable recommendation source, and a friend pill for messaging. The carousel shows up to 12 recent recommendations, one at a time. Reply directly in the card or open the video to continue the same chat. The Watch Party section in Messages and the chat button on the video reopen the same thread. Only the newest 50 party messages load. The visible conversation checks for updates every eight seconds. Direct messages and videos sent separately never populate this chat. Revoking either participant’s consent hides the conversation. Removing the friendship deletes it. No dismiss/archive flow exists yet.
 
 ## Automatic Watch Party
 

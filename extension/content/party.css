@@ -8,16 +8,16 @@
   --party-rule: #fff2;
   --party-accent: var(--ot-ink);
 }
+.party-threads {
+  display: contents;
+}
 .party {
   flex: 0 0 100%;
   display: grid;
   align-items: center;
   grid-template-columns: 25% 1fr 37%;
-  padding: 18px 24px 18px 18px;
+  padding: 3px;
   gap: 22px;
-  background: var(--party-panel);
-  border-radius: 16px;
-  border: 1px solid var(--party-rule);
 }
 .party > a {
   position: relative;
@@ -156,10 +156,10 @@
   font-size: 13px;
   padding-block: 6px;
 }
-@container (max-width: 900px) {
+@container (max-width: 800px) {
   .party {
     grid-template-columns: 35% 1fr;
-    padding: 16px;
+
     gap: 12px 18px;
   }
   .party .party-chat {

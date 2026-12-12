@@ -1,4 +1,5 @@
 import { el, button, send, avatar, preview, openFriends, icon } from './ui.js';
+import { openParty } from './party.js';
 import { dialog } from './dialog.js';
 import { conversations } from './conversations.js';
 
@@ -128,6 +129,33 @@ export async function chooseFriend(video) {
   }
 }
 
+// Party recommendations are optional. A failed lookup must not block other messages.
+async function loadPartyThreads(container, signal) {
+  try {
+    const { parties } = await send({ type: 'PARTIES' });
+    if (signal.aborted) return;
+    for (const party of parties) {
+      if (!party.friend) continue;
+      if (!container.childElementCount) container.append(el('h3', 'Watch Party'));
+      const row = button(undefined, () => openParty(party, openMessages), 'person');
+      row.append(preview(party.youtube_id, party.title, 'With ' + party.friend.display_name));
+      container.append(row);
+    }
+  } catch {
+    if (!signal.aborted)
+      container.append(
+        button(
+          'Retry loading Watch Party',
+          () => {
+            container.replaceChildren();
+            return loadPartyThreads(container, signal);
+          },
+          'light',
+        ),
+      );
+  }
+}
+
 export async function openMessages() {
   const { content, status, signal } = dialog(
     'Messages',
@@ -159,7 +187,9 @@ export async function openMessages() {
       content.append(row);
     }
     if (!friends.length) content.append(button('Invite a friend', openFriends, 'light'));
-    content.append(el('h3', 'Shared videos'));
+    const parties = el('div', undefined, 'party-threads');
+    content.append(parties, el('h3', 'Shared videos'));
+    void loadPartyThreads(parties, signal);
     if (!videos.length) content.append(el('p', 'Videos you send and receive will appear here.'));
     for (const { friend, share, reply } of videos) {
       const sent = share.sender_id === data.userId;

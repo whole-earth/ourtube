@@ -1,4 +1,4 @@
-![OurTube — YouTube, with friends.](docs/images/banner.jpg)
+![OurTube](docs/images/banner.png)
 
 # OurTube
 
@@ -10,7 +10,7 @@ The hackathon build included friend badges, video sharing, private messages and 
 
 ![Three videos shared by friends above a Watch Party card with an inline chat](docs/images/inbox.jpg)
 
-*The extension’s homepage component, rendered locally with fictional conversations and cropped video stills.*
+*The extension’s homepage component, rendered locally with fictional conversations, generated profile photos and cropped video stills.*
 
 ## Try it in a minute
 

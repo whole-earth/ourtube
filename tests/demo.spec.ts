@@ -17,6 +17,9 @@ for (const width of [1360, 375]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Download source' }).first()).toBeVisible();
+    const github = page.getByRole('link', { name: 'View on GitHub' });
+    await expect(github).toHaveAttribute('href', 'https://github.com/whole-earth/ourtube');
+    await expect(github.locator('svg')).toBeVisible();
     await expect(page.locator('a[href="/extension.zip"], a[href^="/app"]')).toHaveCount(0);
     const thumbnails = page.locator('#demo img');
     await expect(thumbnails).toHaveCount(4);

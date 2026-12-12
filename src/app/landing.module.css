@@ -225,8 +225,11 @@
 @media (max-width: 365px) {
   .actions a {
     padding: 0 10px;
+    font-size: 12px;
+    gap: 5px;
   }
   .actions svg {
-    display: none;
+    width: 15px;
+    height: 15px;
   }
 }

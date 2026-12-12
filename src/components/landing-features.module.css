@@ -1,5 +1,5 @@
 .features {
-  padding: clamp(76px, 8vw, 112px) 0;
+  padding: clamp(88px, 10vw, 136px) 0;
   text-align: center;
 }
 .features h2 {
@@ -11,16 +11,16 @@
 .features ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px;
+  gap: 44px;
   list-style: none;
   padding: 0;
-  margin: 36px 0 0;
+  margin: 48px 0 0;
 }
 .features h3 {
   font-size: 20px;
   font-weight: 575;
   letter-spacing: -0.035em;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 .features p {
   color: var(--subtle);
@@ -31,7 +31,7 @@
 }
 .art {
   height: 112px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   position: relative;
   display: flex;
   justify-content: center;
@@ -306,12 +306,11 @@
 }
 @media (max-width: 850px) {
   .features ul {
-    gap: 20px;
+    gap: 24px;
   }
 }
 @media (max-width: 700px) {
   .features {
-    padding: 72px 0;
     text-align: left;
   }
   .features h2 {
@@ -319,8 +318,7 @@
   }
   .features ul {
     grid-template-columns: 1fr;
-    gap: 32px;
-    margin-top: 42px;
+    gap: 44px;
   }
   .features li {
     display: grid;
@@ -330,7 +328,7 @@
   }
   .features h3 {
     font-size: 18px;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
   .features p {
     text-wrap: pretty;

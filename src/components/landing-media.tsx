@@ -15,8 +15,8 @@ export function Avatar({ friend }: { friend: string }) {
 
 // Match the card widths in landing-demo.module.css. Reuse the loaded card image in Messages.
 const stacked = '(max-width: 490px) calc(100vw - 70px), (max-width: 700px) 35vw';
-const shareSizes = `${stacked}, (max-width: 830px) 30vw, 262px`;
-const partySizes = `${stacked}, (max-width: 830px) 45vw, 248px`;
+const shareSizes = `${stacked}, (max-width: 830px) 30vw, 256px`;
+const partySizes = `${stacked}, (max-width: 830px) 45vw, 240px`;
 
 export const Thumbnail = memo(function Thumbnail({
   video,

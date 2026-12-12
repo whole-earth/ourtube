@@ -20,6 +20,14 @@ for (const width of [1360, 375]) {
     const github = page.getByRole('link', { name: 'View on GitHub' });
     await expect(github).toHaveAttribute('href', 'https://github.com/whole-earth/ourtube');
     await expect(github.locator('svg')).toBeVisible();
+    const footer = page.getByRole('contentinfo');
+    await expect(footer).toContainText(
+      'Built in 90 minutes for the Supabase Builder Day hackathon in New York City.',
+    );
+    await expect(footer.getByRole('link', { name: 'Supabase Builder Day' })).toHaveAttribute(
+      'href',
+      'https://supabase.com/builderday/city/new-york',
+    );
     await expect(page.locator('a[href="/extension.zip"], a[href^="/app"]')).toHaveCount(0);
     const thumbnails = page.locator('#demo img');
     await expect(thumbnails).toHaveCount(4);

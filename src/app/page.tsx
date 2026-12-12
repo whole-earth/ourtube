@@ -103,7 +103,11 @@ export default function Home() {
         </div>
       </main>
       <footer className={styles.footer}>
-        <span>Built in 90 minutes at Supabase Builder Day NYC.</span>
+        <p>
+          Built in 90 minutes for the{' '}
+          <a href="https://supabase.com/builderday/city/new-york">Supabase Builder Day</a> hackathon
+          in New&nbsp;York&nbsp;City.
+        </p>
         <nav aria-label="Footer">
           <a href={repository + '/blob/main/docs/working-with-agents.md'}>Build notes</a>
           <a href={repository}>GitHub</a>

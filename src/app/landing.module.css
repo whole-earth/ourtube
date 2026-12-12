@@ -166,6 +166,19 @@
   font-size: 13px;
   flex-wrap: wrap;
 }
+.footer p {
+  max-width: 19rem;
+  margin: 0;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.footer p a {
+  white-space: nowrap;
+  color: #e4e4e7;
+  text-decoration: underline;
+  text-decoration-color: #ffffff52;
+  text-underline-offset: 3px;
+}
 .footer nav {
   gap: 24px;
 }

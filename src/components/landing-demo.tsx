@@ -8,10 +8,10 @@ type Video = (typeof videos)[number];
 
 function Thumbnail({ video }: { video: Video }) {
   return (
-    <span className={styles.thumbnail} style={{ backgroundImage: `url(/demo/${video.art}.webp)` }}>
-      <span className={styles.channel}>{video.channel}</span>
-      <span className={styles.duration}>{video.duration}</span>
-    </span>
+    <span
+      className={styles.thumbnail}
+      style={{ backgroundImage: `url(/demo/${video.art}.webp)` }}
+    />
   );
 }
 
@@ -124,7 +124,7 @@ export function LandingDemo() {
             Watch Party <span>with {party.friend}</span>
           </p>
           <h3>{party.title}</h3>
-          <small>A pick based on your shared interest in tailoring and vintage fashion.</small>
+          <small>{party.reason}</small>
         </div>
         <Conversation video={party} />
       </section>

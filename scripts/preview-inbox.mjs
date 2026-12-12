@@ -1,4 +1,4 @@
-// Render the actual content script with original artwork and fixed sample data.
+// Render the actual content script with local thumbnails and fixed sample data.
 // All browser requests are fulfilled locally, including thumbnail URLs.
 import { videos } from '../src/lib/demo.ts';
 import { chromium, expect } from '@playwright/test';
@@ -24,7 +24,7 @@ const party = {
   id: 'party',
   youtube_id: pick.art.padEnd(11, '_'),
   title: pick.title,
-  reason: 'A pick based on your shared interest in tailoring and vintage fashion.',
+  reason: pick.reason,
   friend: shares[0].sender,
   source_url: 'https://www.youtube.com/watch?v=' + pick.art.padEnd(11, '_'),
 };
@@ -65,12 +65,9 @@ try {
         contentType: 'text/html',
         body: '<html dark><body style="margin:0;background:#0f0f0f"><ytd-browse><div id="primary"></div></ytd-browse></body>',
       });
-    const art = /^\/vi\/(set|miata|solder|closet)_+\/mqdefault.jpg$/.exec(pathname);
-    if (art)
-      return route.fulfill({
-        path: 'public/demo/' + art[1] + '.webp',
-        contentType: 'image/webp',
-      });
+    const video = videos.find(({ art }) => pathname === `/vi/${art.padEnd(11, '_')}/mqdefault.jpg`);
+    if (host === 'i.ytimg.com' && video)
+      return route.fulfill({ path: `public/demo/${video.art}.webp`, contentType: 'image/webp' });
     return route.abort();
   });
   await page.goto('https://www.youtube.com/');

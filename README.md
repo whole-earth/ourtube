@@ -10,7 +10,7 @@ The hackathon build included friend badges, video sharing, private messages and 
 
 ![Three videos shared by friends above a Watch Party card with an inline chat](docs/images/inbox.jpg)
 
-*The extension’s homepage component, rendered locally with fictional conversations and AI-generated video stills.*
+*The extension’s homepage component, rendered locally with fictional conversations and cropped video stills.*
 
 ## Try it in a minute
 
@@ -65,4 +65,4 @@ For live checks, use a separate development project and follow the [integration 
 
 ## License
 
-[MIT](LICENSE) · OurTube is an independent project, unaffiliated with YouTube or Google.
+The code is available under [MIT](LICENSE). The example video stills belong to their respective creators. OurTube is an independent project, unaffiliated with YouTube or Google.

@@ -24,7 +24,7 @@ The extension is plain DOM/JavaScript; the website is React. Shared tokens are s
 
 ## Landing page
 
-The landing page explains watch matches, private sharing and recommendations. Its demo uses fictional messages and AI-generated video stills. Messages stay on the page. With blank Supabase settings, the demo offers source and local setup. On a configured site, Get started opens `/app?view=settings`. The source archive links to GitHub. The separate `/extension.zip` download is for unpacked installation in Chrome Developer mode.
+The landing page explains watch matches, private sharing and recommendations. Its demo uses fictional messages and cropped video stills. Messages stay on the page. With blank Supabase settings, the demo offers source and local setup. On a configured site, Get started opens `/app?view=settings`. The source archive links to GitHub. The separate `/extension.zip` download is for unpacked installation in Chrome Developer mode.
 
 ## Friends page
 

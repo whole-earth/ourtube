@@ -40,7 +40,7 @@ Sharing a video works with all tracking off. Recording watches, showing matches 
 | What appears on YouTube | [Page lifecycle](extension/content.js), [watch controls](extension/content/watch.js), [inbox](extension/content/home.js), [party chat](extension/content/party.js) |
 | How a message gets delivered | [Worker entry point](extension/background.js), [command list](extension/worker/commands.js), [message queries](extension/worker/messages.js) |
 | Friends, permissions or sign-in | [Account UI](src/components/ourtube.tsx), [Friends](src/components/friends.tsx), [Settings](src/components/settings.tsx) |
-| The public demo or design | [Landing page](src/app/page.tsx), [demo](src/components/landing-demo.tsx), [shared theme](shared/theme.css) |
+| The public demo or design | [Landing page](src/app/page.tsx), [demo](src/components/landing-demo.tsx), [conversations](src/components/landing-chat.tsx), [thumbnails](src/components/landing-media.tsx), [shared theme](shared/theme.css) |
 | Who can read or write data | [Migrations](supabase/migrations), [policy tests](supabase/tests), [Edge Functions](supabase/functions) |
 
 ## Check a change
@@ -49,9 +49,12 @@ Sharing a video works with all tracking off. Recording watches, showing matches 
 npm run check
 npx playwright install chromium
 npm run test:dom
+npm run test:demo
 ```
 
-The first command checks formatting, lint, types, unit tests, extension bundling and the production site. The browser suite exercises navigation, sharing, chat and retry against local fixtures. Neither requires an account. With a configured project, the production build also generates a project-specific extension ZIP.
+- `check` runs the formatter check, linter, type checker, unit tests, extension bundler and production build. When configured, the build also generates a project-specific extension ZIP.
+- `test:dom` runs the packaged content script against a local YouTube fixture. It covers navigation, sharing, chat and retries.
+- `test:demo` starts the last standalone production build on port 3174. It checks desktop and mobile layouts, messaging and draft isolation, and blocks external requests. If you have local credentials, run `npm run build:demo` first.
 
 | Command | Result |
 | --- | --- |

@@ -66,8 +66,9 @@ export function observeBadges() {
         const batch = ids.slice(i, i + 100);
         const { watches } = await send({ type: 'WATCHES', ids: batch });
         if (closed) return;
+        const matches = Map.groupBy(watches, (friend) => friend.youtube_id);
         for (const id of batch) {
-          const friends = watches.filter((f) => f.youtube_id === id);
+          const friends = matches.get(id) ?? [];
           for (const a of byId.get(id)) {
             if (a.isConnected && nearby.has(a) && idFromLink(a.href) === id) draw(a, id, friends);
           }
@@ -131,8 +132,8 @@ export function observeBadges() {
         visit(n, observe);
         if (
           n instanceof Element &&
-          (n.matches('img') || n.querySelector('img')) &&
-          target.closest?.(selector)
+          target.closest?.(selector) &&
+          (n.matches('img') || n.querySelector('img'))
         )
           schedule();
       }

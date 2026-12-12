@@ -19,10 +19,11 @@
     "preview:brand": "node scripts/preview-brand.mjs",
     "preview:inbox": "node scripts/preview-inbox.mjs",
     "preview:youtube": "node scripts/preview-youtube.mjs",
+    "test:demo": "playwright test",
     "test:dom": "node scripts/verify-dom.mjs",
     "test:backend": "node scripts/verify-backend.mjs",
-    "format:check": "prettier --check src extension shared scripts tests supabase/functions",
-    "format": "prettier --write src extension shared scripts tests supabase/functions"
+    "format:check": "prettier --check src extension shared scripts tests supabase/functions playwright.config.ts",
+    "format": "prettier --write src extension shared scripts tests supabase/functions playwright.config.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",

@@ -1,13 +1,8 @@
 // No network or account needed. Only this fixture exposes shadow roots to Playwright.
 import { chromium, expect } from '@playwright/test';
-import { build } from 'esbuild';
+import { bundleContentScript } from './bundle-extension.mjs';
 import { mkdir } from 'node:fs/promises';
-const script = await build({
-  entryPoints: ['extension/content.js'],
-  bundle: true,
-  write: false,
-  loader: { '.css': 'text' },
-});
+
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 900, height: 680 } });
@@ -105,7 +100,7 @@ try {
       },
     };
   });
-  await page.addScriptTag({ content: script.outputFiles[0].text });
+  await page.addScriptTag({ content: await bundleContentScript() });
   const btn = (name) => page.getByRole('button', { name, exact: true });
   const host = page.locator('#ourtube-companion');
   await expect(host).toHaveCount(1);

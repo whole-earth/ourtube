@@ -1,16 +1,10 @@
 // Render the actual content script with local thumbnails and fixed sample data.
 // All browser requests are fulfilled locally, including thumbnail URLs.
-import { videos, shares as samples, party as pick } from '../src/lib/demo.ts';
+import { avatarPath, videos, shares as samples, party as pick } from '../src/lib/demo.ts';
 import { chromium, expect } from '@playwright/test';
-import { build } from 'esbuild';
+import { bundleContentScript } from './bundle-extension.mjs';
 import { mkdir } from 'node:fs/promises';
 
-const { outputFiles } = await build({
-  entryPoints: ['extension/content.js'],
-  bundle: true,
-  write: false,
-  loader: { '.css': 'text' },
-});
 const shares = samples.map(({ art, friend, title, note }, index) => ({
   id: 'share-' + index,
   youtube_id: art.padEnd(11, '_'),
@@ -71,7 +65,7 @@ try {
     const profile = shares.find(({ sender }) => sender.avatar_url === route.request().url());
     if (profile)
       return route.fulfill({
-        path: `public/demo/avatars/${profile.sender.display_name.toLowerCase()}.webp`,
+        path: 'public' + avatarPath(profile.sender.display_name),
         contentType: 'image/webp',
       });
     const video = videos.find(({ art }) => pathname === `/vi/${art.padEnd(11, '_')}/mqdefault.jpg`);
@@ -89,7 +83,7 @@ try {
     window.chrome ??= {};
     window.chrome.runtime = { sendMessage: async ({ type }) => ({ ok: true, ...data[type] }) };
   }, fixture);
-  await page.addScriptTag({ content: outputFiles[0].text });
+  await page.addScriptTag({ content: await bundleContentScript() });
   const host = page.locator('#ourtube-companion');
   await expect(host.getByText(pick.reply)).toBeVisible();
   await host.locator('img').evaluateAll((images) => Promise.all(images.map((img) => img.decode())));

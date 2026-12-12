@@ -1,6 +1,20 @@
 import { build } from 'esbuild';
 import { mkdir, writeFile, copyFile } from 'node:fs/promises';
 
+// Ship, preview and test the same script. It never needs project settings.
+export async function bundleContentScript() {
+  const { outputFiles } = await build({
+    entryPoints: ['extension/content.js'],
+    bundle: true,
+    platform: 'browser',
+    target: 'chrome120',
+    loader: { '.css': 'text' },
+    minify: true,
+    write: false,
+  });
+  return outputFiles[0].text;
+}
+
 // The output directory belongs to the caller. Only the service worker
 // needs backend configuration. Content scripts only receive query results.
 export async function bundleExtension(output, { appOrigin, url, key }) {
@@ -21,14 +35,7 @@ export async function bundleExtension(output, { appOrigin, url, key }) {
       }),
     },
   });
-  await build({
-    entryPoints: ['extension/content.js'],
-    bundle: true,
-    outfile: `${output}/content.js`,
-    platform: 'browser',
-    target: 'chrome120',
-    loader: { '.css': 'text' },
-  });
+  await writeFile(`${output}/content.js`, await bundleContentScript());
   await copyFile('shared/theme.css', `${output}/theme.css`);
   for (const file of ['popup.js', 'popup.html'])
     await copyFile(`extension/${file}`, `${output}/${file}`);

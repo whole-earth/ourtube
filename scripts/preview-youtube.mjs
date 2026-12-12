@@ -1,7 +1,7 @@
 // Opt-in visual smoke test. A disposable Chromium profile visits public YouTube.
 // Build just the content script. The mock worker has no auth, storage or write APIs.
 import { chromium } from '@playwright/test';
-import { build } from 'esbuild';
+import { bundleContentScript } from './bundle-extension.mjs';
 import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,12 +11,7 @@ let context;
 try {
   await mkdir(dir);
   await mkdir('artifacts', { recursive: true });
-  await build({
-    entryPoints: ['extension/content.js'],
-    bundle: true,
-    outfile: join(dir, 'content.js'),
-    loader: { '.css': 'text' },
-  });
+  await writeFile(join(dir, 'content.js'), await bundleContentScript());
   await writeFile(
     join(dir, 'manifest.json'),
     JSON.stringify({

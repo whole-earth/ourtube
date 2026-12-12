@@ -14,7 +14,7 @@ export default function Home() {
   return (
     <div className={styles.page}>
       <header className={styles.nav}>
-        <Link href="/" className={styles.brand} aria-label="OurTube home">
+        <Link prefetch={false} href="/" className={styles.brand} aria-label="OurTube home">
           <Brand />
         </Link>
         <nav aria-label="Primary">
@@ -22,7 +22,7 @@ export default function Home() {
           <a href="#features">How it works</a>
           <a href="#privacy">Privacy</a>
         </nav>
-        <Link href={project ? '/app' : '#setup-title'} className={styles.setup}>
+        <Link prefetch={false} href={project ? '/app' : '#setup-title'} className={styles.setup}>
           {project ? 'Friends' : 'Set up locally'} <Icon name="arrow" size={16} />
         </Link>
       </header>

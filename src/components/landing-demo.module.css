@@ -94,9 +94,15 @@
   width: 100%;
   aspect-ratio: 16/9;
   border-radius: 11px;
-  background-position: center;
-  background-size: cover;
-  box-shadow: inset 0 0 0 1px #ffffff10;
+  background: #252528;
+}
+.thumbnail img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: inherit;
+  outline: 1px solid #ffffff10;
+  outline-offset: -1px;
 }
 /* Keep the text and sender chip crisp as the image lightens. */
 .thumbnail::before {

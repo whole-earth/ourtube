@@ -1,11 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { shares } from '@/lib/demo';
+import { memo, useEffect, useRef, useState } from 'react';
+import { avatarPath, shares, type Video } from '@/lib/demo';
 import { Icon } from './landing-icon';
 import styles from './landing-features.module.css';
 
-export function HowItWorks({ onMessage }: { onMessage: (video: (typeof shares)[number]) => void }) {
+export const HowItWorks = memo(function HowItWorks({
+  onMessage,
+}: {
+  onMessage: (video: Video) => void;
+}) {
   return (
     <section id="features" className={styles.features}>
       <h2>How it works</h2>
@@ -23,7 +27,7 @@ export function HowItWorks({ onMessage }: { onMessage: (video: (typeof shares)[n
                   <span
                     className={styles.portrait}
                     style={{
-                      backgroundImage: `url(/demo/avatars/${video.friend.toLowerCase()}.webp)`,
+                      backgroundImage: `url(${avatarPath(video.friend)})`,
                     }}
                   />
                   <span className={styles.name}>{video.friend}</span>
@@ -64,7 +68,7 @@ export function HowItWorks({ onMessage }: { onMessage: (video: (typeof shares)[n
       </ul>
     </section>
   );
-}
+});
 
 function SendExample() {
   const [flight, setFlight] = useState(0);

@@ -30,3 +30,9 @@ export const party = {
 };
 
 export const videos = [...shares, party];
+
+export type Video = (typeof videos)[number];
+
+export function avatarPath(friend: string) {
+  return `/demo/avatars/${friend.toLowerCase()}.webp`;
+}

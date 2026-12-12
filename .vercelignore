@@ -1,0 +1,13 @@
+node_modules
+.git
+.next
+build
+.env*
+artifacts
+.playwright-mcp
+supabase/.temp
+nonslop
+.agents
+.claude
+extension/config.js
+public/extension.zip

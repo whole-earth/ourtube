@@ -1,0 +1,5 @@
+# Exclude maintainer-only files from source downloads.
+/.claude export-ignore
+/AGENTS.md export-ignore
+/docs/build-log.md export-ignore
+/docs/competition.md export-ignore

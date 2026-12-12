@@ -1,0 +1,186 @@
+:host {
+  --party-accent: var(--ot-ink);
+  --party-panel: #f5f5f6;
+  --party-rule: #0002;
+}
+:host-context(html[dark]) {
+  --party-panel: #19191b;
+  --party-rule: #fff2;
+  --party-accent: var(--ot-ink);
+}
+.party {
+  flex: 0 0 100%;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 25% 1fr 37%;
+  padding: 18px 24px 18px 18px;
+  gap: 22px;
+  background: var(--party-panel);
+  border-radius: 16px;
+  border: 1px solid var(--party-rule);
+}
+.party > a {
+  position: relative;
+}
+.party-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #171626aa;
+  backdrop-filter: blur(8px);
+  border: 1px solid #ffffff65;
+  border-radius: 50%;
+}
+.party-play::after {
+  content: '';
+  margin-left: 3px;
+  border-left: 13px solid white;
+  border-block: 8px solid transparent;
+}
+.party > a:hover .party-play {
+  background: #111c;
+}
+.party .byline {
+  margin: 0 0 9px;
+}
+.party .copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.party .copy > a:not(.source) {
+  font-size: 19px;
+  line-height: 1.22;
+  letter-spacing: -0.3px;
+}
+.party .copy p {
+  -webkit-line-clamp: 3;
+}
+.party-chat {
+  min-width: 0;
+}
+.party .party-chat {
+  border-inline-start: 1px solid var(--party-rule);
+  padding-inline-start: 24px;
+}
+.party-log {
+  display: flex;
+  flex-direction: column;
+  height: 86px;
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 6px;
+  padding-block: 2px;
+  margin-bottom: 10px;
+  overscroll-behavior: contain;
+}
+.dialog .party-log {
+  height: auto;
+  min-height: 110px;
+  max-height: min(38vh, 340px);
+  background: var(--party-panel);
+  border-radius: 16px;
+  padding: 10px;
+}
+.party-log > :first-child {
+  margin-top: auto;
+}
+.party-chat .line {
+  display: flex;
+  align-items: end;
+  gap: 7px;
+}
+.party-chat .mine {
+  justify-content: flex-end;
+}
+.party-chat .avatar {
+  width: 27px;
+  height: 27px;
+  font-size: 13px;
+}
+.party-chat .bubble {
+  margin: 0;
+  flex: 0 1 auto;
+  background: var(--ot-surface);
+  padding: 7px 13px;
+  border-radius: 17px 17px 17px 4px;
+  max-width: 85%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.party-chat .mine .bubble {
+  background: var(--party-accent);
+  color: var(--ot-surface);
+  border-radius: 17px 17px 4px 17px;
+}
+.party-chat form {
+  display: flex;
+  align-items: center;
+  border-radius: 24px;
+  padding: 4px 4px 4px 15px;
+  background: var(--ot-surface);
+  border: 1px solid var(--party-rule);
+}
+.party-chat form:focus-within {
+  border-color: var(--party-accent);
+}
+.party-chat input {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.party-chat button {
+  background: var(--party-accent);
+  color: var(--ot-surface);
+  width: 34px;
+  padding: 0;
+}
+.party-chat button:disabled {
+  opacity: 0.68;
+}
+.party-chat svg {
+  width: 18px;
+}
+.party-error:not(:empty),
+.party-empty {
+  color: var(--ot-muted);
+  font-size: 13px;
+  padding-block: 6px;
+}
+@container (max-width: 900px) {
+  .party {
+    grid-template-columns: 35% 1fr;
+    padding: 16px;
+    gap: 12px 18px;
+  }
+  .party .party-chat {
+    grid-column: 1 / -1;
+    padding: 12px 0 0;
+    border-inline-start: none;
+    border-top: 1px solid var(--party-rule);
+  }
+}
+@container (max-width: 520px) {
+  .party {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.inline .round.party-open {
+  display: inline-flex;
+  color: var(--ot-surface);
+  background: var(--party-accent);
+}
+
+.party-chat input::placeholder {
+  color: var(--ot-muted);
+}

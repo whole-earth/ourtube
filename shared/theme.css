@@ -1,0 +1,18 @@
+/* Shared visual baseline for the website and all extension surfaces. */
+:root,
+:host {
+  --ot-ink: #1c1c1a;
+  --ot-muted: #66655f;
+  --ot-accent: #ff493d;
+  --ot-surface: #fff;
+  --ot-border: #ebe8e2;
+  --ot-tint: #f5f3ef;
+  --ot-radius: 16px;
+  --ot-font: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  /* Deterministic initial-pill colors; same order as shared/avatar.js. */
+  --ot-pill-1: #a34b47;
+  --ot-pill-2: #485b76;
+  --ot-pill-3: #81643d;
+  --ot-pill-4: #675775;
+  --ot-pill-5: #35695c;
+}

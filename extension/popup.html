@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>OurTube</title>
+    <link rel="stylesheet" href="theme.css" />
+    <style>
+      [hidden] {
+        display: none;
+      }
+      :root {
+        color-scheme: dark;
+        --ot-ink: #f6f6f7;
+        --ot-surface: #141416;
+        --ot-muted: #afafb6;
+        --ot-border: #333338;
+        --ot-tint: #222225;
+      }
+      body {
+        width: 300px;
+        margin: 0;
+        padding: 22px;
+        background: var(--ot-surface);
+        color: var(--ot-ink);
+        font: 13px/1.5 var(--ot-font);
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 20px;
+        font-weight: 750;
+        letter-spacing: -0.6px;
+        margin: 0 0 4px;
+      }
+      h1 svg {
+        width: 24px;
+        height: 24px;
+      }
+      p {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ot-muted);
+        margin: 0 0 16px;
+      }
+      button {
+        display: block;
+        width: 100%;
+        min-height: 38px;
+        padding: 0 14px;
+        border: 1px solid transparent;
+        background: var(--ot-ink);
+        color: #111;
+        border-radius: 999px;
+        margin-top: 8px;
+        font: 600 13px var(--ot-font);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      button:hover {
+        background: #ddd;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--ot-accent);
+        outline-offset: 2px;
+      }
+      .secondary {
+        background: var(--ot-surface);
+        color: var(--ot-ink);
+        border-color: var(--ot-border);
+      }
+      .secondary:hover {
+        background: var(--ot-tint);
+      }
+      #status {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-top: 14px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--ot-tint);
+        overflow-wrap: anywhere;
+      }
+      #status:empty {
+        display: none;
+      }
+      small {
+        display: block;
+        color: var(--ot-muted);
+        font-size: 11px;
+        margin-top: 14px;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      <svg viewBox="0 0 36 28" width="34" height="26" aria-hidden="true" fill="currentColor">
+        <path
+          fill="#ff493d"
+          d="M1 3.6c0-2 2-3.1 3.7-2.1l17.6 10.4c1.6 1 1.6 3.2 0 4.2L4.7 26.5c-1.7 1-3.7-.1-3.7-2.1z"
+        />
+        <path
+          fill="#ff493d"
+          d="M14 1.8c.7-.8 2-.9 3-.3l17.2 10.4c1.6 1 1.6 3.2 0 4.2L17 26.5c-1 .6-2.3.5-3-.3l11.8-7.1c3.9-2.3 3.9-7.9 0-10.2z"
+        /></svg
+      >OurTube
+    </h1>
+    <p>YouTube, with your friends.</p>
+    <div id="status" role="status">Checking connection…</div>
+    <button id="connect">Connect account</button>
+    <button id="youtube" hidden>Open YouTube</button>
+    <button id="friends" class="secondary">Friends &amp; settings</button>
+    <button id="history" class="secondary" hidden>Import my YouTube history</button>
+    <button id="disconnect" class="secondary" hidden>Disconnect this extension</button>
+    <small>Import starts only when you choose it on the history page.</small>
+    <script src="popup.js"></script>
+  </body>
+</html>

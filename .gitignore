@@ -1,0 +1,23 @@
+# Local configuration and platform state
+.env*
+!/.env.example
+.vercel/
+*.pem
+.DS_Store
+
+# Dependencies and generated files
+/node_modules/
+/.next/
+/out/
+/build/
+/coverage/
+/artifacts/
+*.zip
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# Machine-local references and legacy extension settings
+/nonslop/
+/.agents/
+/extension/config.js

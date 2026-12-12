@@ -1,0 +1,42 @@
+@import '../../shared/theme.css';
+body {
+  background: #0b0b0c;
+  color: #f6f6f7;
+  margin: 0;
+  font: 14px/1.5 var(--ot-font);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+:focus-visible {
+  outline: 2px solid #ff695c;
+  outline-offset: 4px;
+}
+::selection {
+  background: #74312e;
+  color: white;
+}
+* {
+  box-sizing: border-box;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}

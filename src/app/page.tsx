@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Brand } from '@/components/brand';
 import { LandingDemo } from '@/components/landing-demo';
 import { Icon } from '@/components/landing-icon';
-import { shares } from '@/lib/demo';
 import { project } from '@/lib/config';
 import styles from './landing.module.css';
 
@@ -10,73 +9,6 @@ const repository = 'https://github.com/whole-earth/ourtube';
 const archive = repository + '/archive/refs/heads/main.zip';
 const guide = repository + '/blob/main/docs/setup-status.md';
 const privacyGuide = repository + '/blob/main/docs/functional-spec.md#settings-page';
-
-function HowItWorks() {
-  return (
-    <section id="features" className={styles.features}>
-      <h2>
-        How it <em>works.</em>
-      </h2>
-      <ul>
-        <li>
-          <div className={styles.art} aria-hidden="true">
-            {shares.map(({ friend }) => (
-              <span
-                key={friend}
-                className={styles.face}
-                style={{ backgroundImage: `url(/demo/avatars/${friend.toLowerCase()}.webp)` }}
-              />
-            ))}
-          </div>
-          <div>
-            <h3>See who watched</h3>
-            <p>
-              Friends’ photos appear on videos they’ve seen. Select a photo to start a private chat.
-            </p>
-          </div>
-        </li>
-        <li>
-          <div className={styles.art} aria-hidden="true">
-            <span className={styles.send}>
-              <Icon name="send" size={20} />
-              Send
-            </span>
-            <svg className={styles.pointer} width="26" height="30" viewBox="0 0 26 30">
-              <path
-                d="M3 2 23 15l-9 1 5 9-5 2-4-9-6 6Z"
-                fill="white"
-                stroke="#101011"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-          <div>
-            <h3>Share a video</h3>
-            <p>
-              Choose Send below the player, pick a friend and add a note. They can reply from
-              YouTube Home.
-            </p>
-          </div>
-        </li>
-        <li>
-          <div className={styles.art} aria-hidden="true">
-            <span className={styles.chat}>
-              <span>Ready?</span>
-              <span>Hit play!</span>
-            </span>
-          </div>
-          <div>
-            <h3>Watch together</h3>
-            <p>
-              Opt in together for a Watch Party pick. Chat while you watch, each at your own pace.
-            </p>
-          </div>
-        </li>
-      </ul>
-    </section>
-  );
-}
 
 export default function Home() {
   return (
@@ -97,7 +29,7 @@ export default function Home() {
       <main>
         <section className={styles.hero}>
           <h1>
-            YouTube, <em>with friends.</em>
+            YouTube, <span>with friends.</span>
           </h1>
           <p>A Chrome extension for sharing videos and chatting right on YouTube.</p>
           <div className={styles.actions}>
@@ -111,7 +43,6 @@ export default function Home() {
           </div>
         </section>
         <LandingDemo />
-        <HowItWorks />
         <div className={styles.info}>
           <section id="privacy">
             <h2>Private by default.</h2>

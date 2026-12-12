@@ -1,6 +1,7 @@
 @import '../../shared/theme.css';
 body {
-  background: #0b0b0c;
+  --page-background: #121214;
+  background: var(--page-background);
   color: #f6f6f7;
   margin: 0;
   font: 14px/1.5 var(--ot-font);

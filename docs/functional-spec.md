@@ -24,7 +24,7 @@ The extension is plain DOM/JavaScript; the website is React. Shared tokens are s
 
 ## Landing page
 
-The landing page explains watch matches, private sharing and recommendations. Its demo uses fictional conversations, generated profile photos and cropped video stills. Messages and drafts stay on the page. Opening a video or selecting it from Messages shows the same conversation. With blank Supabase settings, the demo offers source and local setup. On a configured site, Get started opens `/app?view=settings`. The source archive links to GitHub. The separate `/extension.zip` download is for unpacked installation in Chrome Developer mode.
+The landing page explains watch matches, private sharing and recommendations. Its demo uses fictional conversations, generated profile photos and cropped video stills. Messages, drafts and sample emoji reactions stay on the page. The Send example illustrates the action without sending a video. The Watch Party composer stays in place as replies scroll up. Opening a video or selecting it from Messages shows the same conversation. With blank Supabase settings, the demo offers source and local setup. On a configured site, Get started opens `/app?view=settings`. The source archive links to GitHub. The separate `/extension.zip` download is for unpacked installation in Chrome Developer mode.
 
 ## Friends page
 

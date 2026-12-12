@@ -1,3 +1,4 @@
+import { revealLatest } from '../../shared/message-scroll.js';
 import { avatar, button, el, icon, send } from './ui.js';
 import { dialog } from './dialog.js';
 
@@ -24,7 +25,7 @@ export function partyChat(party, signal) {
   input.setAttribute('aria-label', 'Party message to ' + friend.display_name);
   const submit = el('button');
   submit.setAttribute('aria-label', 'Send party message');
-  submit.append(icon('send'));
+  submit.append(icon('forward'));
   const status = el('div', undefined, 'party-error');
   status.setAttribute('role', 'status');
   form.append(input, submit);
@@ -50,6 +51,7 @@ export function partyChat(party, signal) {
     if (previous === key) return;
     const follow =
       previous === undefined || log.scrollHeight - log.clientHeight - log.scrollTop < 12;
+    const appended = previous !== undefined && messages.length > 0;
     previous = key;
     log.replaceChildren();
     if (!messages.length) log.append(el('span', 'Pick a time to watch together.', 'party-empty'));
@@ -64,7 +66,7 @@ export function partyChat(party, signal) {
       row.append(bubble);
       log.append(row);
     }
-    if (follow) log.scrollTop = log.scrollHeight;
+    if (follow) revealLatest(log, appended);
   }
   async function refresh() {
     if (signal.aborted || document.hidden || sending || loading) return;

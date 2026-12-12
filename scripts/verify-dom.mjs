@@ -91,7 +91,7 @@ try {
             return { ok: false, error: 'offline' };
           }
           window.partyMessages.push({
-            id: 'next',
+            id: 'next-' + window.partyMessages.length,
             user_id: 'a',
             body: m.body,
             created_at: new Date().toISOString(),
@@ -128,6 +128,8 @@ try {
   }
   const party = host.getByRole('textbox', { name: 'Party message to Alex' });
   await expect(host.getByText('Tonight?')).toBeVisible();
+  const partyLog = host.getByRole('log', { name: 'Watch Party with Alex' });
+  const chatHeight = await partyLog.evaluate((node) => node.clientHeight);
   await party.fill('    ');
   await expect(btn('Send party message')).toBeDisabled();
   await party.fill(' At eight! ');
@@ -140,6 +142,14 @@ try {
   await btn('Send party message').click();
   await expect(host.getByText('At eight!')).toBeVisible();
   await expect(party).toHaveValue('');
+  await party.fill('This is the best part. '.repeat(6));
+  await party.press('Enter');
+  await expect(partyLog.getByText(/This is the best part/)).toBeVisible();
+  await expect(party).toHaveValue('');
+  await expect
+    .poll(() => partyLog.evaluate((node) => node.scrollHeight - node.scrollTop - node.clientHeight))
+    .toBeLessThan(2);
+  expect(await partyLog.evaluate((node) => node.clientHeight)).toBe(chatHeight);
   await btn('Messages').click();
   await btn('A night at the observatory With Alex').click();
   await expect(page.getByRole('dialog').getByText('At eight!')).toBeVisible();

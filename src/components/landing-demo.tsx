@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { revealLatest } from '../../shared/message-scroll.js';
+import { HowItWorks } from './landing-features';
 import { videos, party, shares } from '@/lib/demo';
 import { Icon } from './landing-icon';
 import styles from './landing-demo.module.css';
@@ -42,8 +44,10 @@ function Conversation({
 }) {
   const { draft, replies } = thread;
   const log = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+  const previousCount = useRef(replies.length);
+  useLayoutEffect(() => {
+    if (log.current) revealLatest(log.current, replies.length > previousCount.current);
+    previousCount.current = replies.length;
   }, [replies]);
   return (
     <div className={styles.conversation}>
@@ -78,7 +82,7 @@ function Conversation({
           placeholder={`Message ${video.friend}…`}
         />
         <button disabled={!draft.trim()} aria-label={`Send message to ${video.friend}`}>
-          <Icon name="send" size={16} />
+          <Icon name="forward" size={18} />
         </button>
       </form>
     </div>
@@ -119,116 +123,131 @@ export function LandingDemo() {
     return reply ? 'You · ' + reply : video.note;
   }
   return (
-    <figure className={styles.demo} id="demo" aria-label="Interactive demo">
-      <section className={styles.panel}>
-        <header>
-          <h2>
-            <Icon name="friends" size={22} />
-            From your friends
-          </h2>
-          <button className={styles.messages} onClick={() => open(null)}>
-            <Icon name="chat" size={16} />
-            Messages
-          </button>
-        </header>
-        <div className={styles.grid}>
-          {shares.map((video) => (
-            <button
-              key={video.art}
-              className={styles.video}
-              onClick={() => open(video)}
-              aria-label={`Message ${video.friend} about ${video.title}`}
-            >
-              <Thumbnail video={video} pinned />
-              <strong>{video.title}</strong>
-              <span className={styles.note}>
-                <Icon name="chat" size={15} />
-                <span>{latest(video)}</span>
-              </span>
+    <>
+      <figure className={styles.demo} id="demo" aria-label="Interactive demo">
+        <section className={styles.panel}>
+          <header>
+            <h2>
+              <Icon name="friends" size={22} />
+              From your friends
+            </h2>
+            <button className={styles.messages} onClick={() => open(null)}>
+              <Icon name="chat" size={16} />
+              Messages
             </button>
-          ))}
-        </div>
-      </section>
-      <section className={styles.panel}>
-        <header>
-          <h2>
-            <Icon name="party" size={22} />
-            Watch Party
-          </h2>
-          <button
-            className={styles.with}
-            onClick={() => open(party)}
-            aria-label={`Open Watch Party chat with ${party.friend}`}
-          >
-            <Avatar friend={party.friend} />
-            With {party.friend}
-            <Icon name="arrow" size={15} />
-          </button>
-        </header>
-        <div className={styles.party}>
-          <button className={styles.pick} onClick={() => open(party)}>
-            <Thumbnail video={party} />
-            <span>
-              <strong>{party.title}</strong>
-              <small>{party.reason}</small>
-            </span>
-          </button>
-          {conversation(party)}
-        </div>
-      </section>
-      <figcaption>
-        <Icon name="lock" size={13} />
-        Interactive demo · Messages stay on this page.
-      </figcaption>
-      <dialog
-        ref={dialog}
-        onClose={() => setSelected(null)}
-        className={styles.thread}
-        aria-label={selected ? `Replies to ${selected.title}` : 'Messages'}
-      >
-        <header>
-          {selected ? (
-            <>
-              <button onClick={() => open(null)} aria-label="All messages">
-                <Icon name="back" />
-              </button>
-              <Avatar friend={selected.friend} />
-              <strong>{selected.friend}</strong>
-            </>
-          ) : (
-            <h2>Messages</h2>
-          )}
-          <button onClick={() => dialog.current?.close()} aria-label="Close message preview">
-            <Icon name="close" />
-          </button>
-        </header>
-        {selected ? (
-          <>
-            <div className={styles.context}>
-              <Thumbnail video={selected} />
-              <strong>{selected.title}</strong>
-            </div>
-            {conversation(selected)}
-          </>
-        ) : (
-          <nav aria-label="Video conversations">
-            {videos.map((video) => (
-              <button key={video.art} onClick={() => open(video)}>
-                <Avatar friend={video.friend} />
-                <span>
-                  <strong>
-                    {video.friend}
-                    {video === party && ' · Watch Party'}
-                  </strong>
-                  <small>{latest(video)}</small>
+          </header>
+          <div className={styles.grid}>
+            {shares.map((video) => (
+              <button
+                key={video.art}
+                className={styles.video}
+                onClick={() => open(video)}
+                aria-label={`Message ${video.friend} about ${video.title}`}
+              >
+                <Thumbnail video={video} pinned />
+                <strong>{video.title}</strong>
+                <span className={styles.note}>
+                  <Icon name="chat" size={15} />
+                  <span>{latest(video)}</span>
                 </span>
-                <Thumbnail video={video} />
               </button>
             ))}
-          </nav>
-        )}
-        <small>Demo messages stay on this page.</small>
-      </dialog>
-    </figure>
+          </div>
+        </section>
+        <section className={styles.panel}>
+          <header>
+            <h2>
+              <Icon name="party" size={22} />
+              Watch Party
+            </h2>
+            <button
+              className={styles.with}
+              onClick={() => open(party)}
+              aria-label={`Open Watch Party chat with ${party.friend}`}
+            >
+              <Avatar friend={party.friend} />
+              With {party.friend}
+              <Icon name="arrow" size={15} />
+            </button>
+          </header>
+          <div className={styles.party}>
+            <button className={styles.pick} onClick={() => open(party)}>
+              <Thumbnail video={party} />
+              <span>
+                <strong>{party.title}</strong>
+                <small>{party.reason}</small>
+              </span>
+            </button>
+            {conversation(party)}
+          </div>
+        </section>
+        <dialog
+          ref={dialog}
+          onClose={() => setSelected(null)}
+          className={styles.thread}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
+          aria-describedby="demo-notice"
+          aria-label={selected ? `Replies to ${selected.title}` : 'Messages'}
+        >
+          <div className={styles.sheet}>
+            <header>
+              {selected ? (
+                <>
+                  <button onClick={() => open(null)} aria-label="All messages">
+                    <Icon name="back" />
+                  </button>
+                  <Avatar friend={selected.friend} />
+                  <strong>{selected.friend}</strong>
+                </>
+              ) : (
+                <h2>Messages</h2>
+              )}
+              <button onClick={() => dialog.current?.close()} aria-label="Close message preview">
+                <Icon name="close" />
+              </button>
+            </header>
+            {selected ? (
+              <>
+                <div className={styles.context}>
+                  <Thumbnail video={selected} />
+                  <span>
+                    <small>{selected === party ? 'Watch Party' : 'Shared video'}</small>
+                    <strong>{selected.title}</strong>
+                  </span>
+                </div>
+                {conversation(selected)}
+              </>
+            ) : (
+              <nav aria-label="Video conversations">
+                {videos.map((video) => (
+                  <button key={video.art} onClick={() => open(video)}>
+                    <Avatar friend={video.friend} />
+                    <span>
+                      <strong>
+                        {video.friend}
+                        {video === party && ' · Watch Party'}
+                      </strong>
+                      <small>{latest(video)}</small>
+                    </span>
+                    <Thumbnail video={video} />
+                    <Icon name="next" size={15} />
+                  </button>
+                ))}
+              </nav>
+            )}
+          </div>
+          <small id="demo-notice" className={styles.notice}>
+            <Icon name="lock" size={13} /> Demo messages stay on this page.
+          </small>
+        </dialog>
+        <figcaption className={styles.notice}>
+          <Icon name="lock" size={13} />
+          Interactive demo · Messages stay on this page.
+        </figcaption>
+      </figure>
+      <HowItWorks onMessage={open} />
+    </>
   );
 }

@@ -1,13 +1,13 @@
 .demo {
   margin: 0;
   scroll-margin-top: 24px;
-  --surface: #151517;
+  --surface: #1b1b1e;
 }
 .demo svg {
   flex: none;
 }
 .panel,
-.thread {
+.sheet {
   background: var(--surface);
   border-radius: 20px;
   border: 1px solid var(--line);
@@ -180,10 +180,17 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-height: 110px;
+  height: 82px;
+  overflow-anchor: none;
   overflow: auto;
   scrollbar-width: thin;
   overscroll-behavior: contain;
+}
+.log > * {
+  flex: none;
+}
+.log > :first-child {
+  margin-top: auto;
 }
 .received {
   gap: 7px;
@@ -196,7 +203,7 @@
   line-height: 1.42;
   overflow-wrap: anywhere;
   border-radius: 16px 16px 16px 4px;
-  background: #2c2c30;
+  background: #333337;
 }
 .mine {
   align-self: end;
@@ -211,7 +218,7 @@
   border: 1px solid #ffffff26;
   border-radius: 30px;
   padding: 4px 4px 4px 13px;
-  background: #0f0f10;
+  background: #141416;
 }
 .conversation form:focus-within {
   border-color: #aaa;
@@ -239,6 +246,18 @@
 .conversation button {
   background: var(--ot-accent);
   color: #fff;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.conversation button svg {
+  stroke-width: 2.25;
+}
+.conversation button:enabled:hover {
+  transform: scale(1.06);
+}
+.conversation button:enabled:active {
+  transform: scale(0.94);
 }
 .conversation button:disabled {
   background: #343438;
@@ -247,59 +266,154 @@
 }
 .thread {
   color: white;
-  width: min(410px, 94vw);
+  width: min(448px, 94vw);
   margin: auto;
+  background: none;
+  border: none;
+  padding: 0;
+  max-height: 94dvh;
+  overscroll-behavior: contain;
 }
 .thread::backdrop {
-  background: #000b;
-  backdrop-filter: blur(6px);
+  background: #070708b8;
+  backdrop-filter: blur(10px);
 }
-.thread header strong {
+.sheet {
+  padding: 20px;
+  overflow: hidden;
+}
+.sheet header {
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.sheet header strong {
   font-size: 17px;
 }
-.thread header button {
-  color: #ccc;
+.sheet header .avatar {
+  width: 32px;
+  height: 32px;
 }
-.thread nav button,
+.sheet header button {
+  color: #d2d2d6;
+  background: #ffffff0b;
+}
+.sheet header button:first-child {
+  background: none;
+}
+.sheet nav button,
 .context {
-  padding: 12px 8px;
+  padding: 12px 10px;
   gap: 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   width: 100%;
   text-align: left;
 }
-.thread nav .avatar {
-  width: 38px;
-  height: 38px;
+.sheet nav button {
+  transition: background 0.16s;
 }
-.thread nav button > span:nth-child(2) {
+.sheet nav button:focus-visible {
+  outline-offset: -2px;
+}
+.sheet nav .avatar {
+  width: 40px;
+  height: 40px;
+}
+.sheet nav button > span:nth-child(2) {
   min-width: 0;
   flex: 1;
 }
-.thread nav small {
+.sheet nav small {
   display: block;
+  margin-top: 3px;
 }
-.thread .thumbnail {
-  width: 72px;
+.sheet nav svg {
+  color: var(--subtle);
+}
+.sheet .thumbnail {
+  width: 64px;
   flex: none;
   border-radius: 6px;
 }
 .context {
-  background: #ffffff08;
-  margin-bottom: 16px;
+  background: #ffffff09;
+  border: 1px solid #ffffff0b;
+  margin-bottom: 12px;
 }
-.thread .log {
-  max-height: min(32vh, 280px);
+.context .thumbnail {
+  width: 86px;
 }
-.thread > small,
-.demo figcaption {
+.context small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+.sheet .log {
+  height: clamp(102px, 21dvh, 170px);
+  padding: 8px 0;
+  gap: 8px;
+}
+.sheet .mine,
+.sheet .received span:last-child {
+  font-size: 14px;
+  padding: 9px 14px;
+}
+.sheet form {
+  margin-top: 12px;
+  padding: 5px 5px 5px 15px;
+}
+.sheet form button {
+  width: 34px;
+  height: 34px;
+}
+.notice {
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 6px;
   color: var(--subtle);
   margin-top: 17px;
   font-size: 12px;
   text-align: center;
+}
+.thread .notice {
+  color: #d1d1d4;
+  font-size: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thread[open] {
+    animation: enter 0.22s cubic-bezier(0.2, 0.8, 0.22, 1);
+  }
+  .sheet .conversation,
+  .sheet nav {
+    animation: enter 0.18s ease-out;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.99);
+    }
+  }
+}
+@media (max-width: 440px) {
+  .sheet nav button {
+    gap: 9px;
+    padding: 11px 2px;
+  }
+  .sheet nav svg {
+    display: none;
+  }
+  .sheet nav .thumbnail {
+    width: 50px;
+  }
+  .context .thumbnail {
+    width: 60px;
+  }
+  .context strong {
+    font-size: 14px;
+  }
+  .party .log {
+    height: 96px;
+  }
 }
 @media (max-width: 830px) {
   .party {
@@ -318,7 +432,7 @@
 }
 @media (max-width: 700px) {
   .panel,
-  .thread {
+  .sheet {
     padding: 16px;
     border-radius: 16px;
   }

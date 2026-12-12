@@ -1,0 +1,345 @@
+.features {
+  padding: clamp(76px, 8vw, 112px) 0;
+  text-align: center;
+}
+.features h2 {
+  font-weight: 565;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  font-size: clamp(38px, 4vw, 48px);
+}
+.features ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  list-style: none;
+  padding: 0;
+  margin: 36px 0 0;
+}
+.features h3 {
+  font-size: 20px;
+  font-weight: 575;
+  letter-spacing: -0.035em;
+  margin-bottom: 8px;
+}
+.features p {
+  color: var(--subtle);
+  line-height: 1.6;
+  font-size: 15px;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.art {
+  height: 112px;
+  margin-bottom: 16px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate;
+  user-select: none;
+}
+.art::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+  z-index: -1;
+  background: radial-gradient(#ffffff35 0.8px, transparent 1px) center / 11px 11px;
+  mask-image: radial-gradient(ellipse closest-side, #000 25%, transparent);
+}
+.faces {
+  display: flex;
+  align-items: center;
+}
+.face {
+  width: 50px;
+  height: 50px;
+  position: relative;
+  border-radius: 50%;
+  background-size: cover;
+  border: 3px solid var(--page-background);
+  box-shadow: 0 5px 10px #0004;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.25, 1.25);
+}
+.face + .face {
+  margin-left: -12px;
+}
+.face span {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 3px 9px;
+  background: #39393e;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.16s,
+    transform 0.2s;
+}
+.face:is(:hover, :focus-visible) {
+  z-index: 1;
+  transform: translateY(-6px) scale(1.12);
+}
+.face:is(:hover, :focus-visible) span {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.send,
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #121214;
+  background: #f6f6f7;
+  box-shadow: 0 5px 16px #0004;
+}
+.send {
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  border-radius: 28px;
+  padding: 10px 21px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.send:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 7px 20px #0005,
+    0 0 0 5px #ffffff0c;
+}
+.send:active {
+  transform: scale(0.96);
+}
+.send span {
+  display: flex;
+  pointer-events: none;
+}
+.send svg {
+  transition: transform 0.22s;
+}
+.send:is(:hover, :focus-visible) svg {
+  transform: translate(1px, -1px) rotate(7deg);
+}
+.launch {
+  animation: flight 0.84s both;
+}
+@keyframes flight {
+  0% {
+    transform: none;
+  }
+  24% {
+    transform: translate(-6px, 4px) rotate(-12deg) scale(0.94);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.6);
+  }
+  45% {
+    color: #ff5248;
+    opacity: 1;
+  }
+  58% {
+    transform: translate(68px, -64px) rotate(6deg) scale(0.76);
+    color: #ff5248;
+    opacity: 0;
+  }
+  62% {
+    transform: translate(-6px, 5px) scale(0.82);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.chat {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  width: 130px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.ready,
+.answer {
+  padding: 6px 15px;
+}
+.ready {
+  position: relative;
+  justify-self: start;
+  background: #343438;
+  color: white;
+  border-radius: 18px 18px 18px 4px;
+}
+.answer {
+  justify-self: end;
+  border-radius: 18px 18px 4px 18px;
+}
+.smile {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  padding-left: 6px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: #bdbdc5;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.16s,
+    transform 0.2s;
+}
+.ready:is(:hover, :focus-visible, [aria-expanded='true']) .smile {
+  opacity: 1;
+  transform: none;
+}
+.smile:hover {
+  color: white;
+}
+.picker {
+  display: flex;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 30%;
+  transform: translateX(-50%);
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  background: #28282c;
+  box-shadow: 0 8px 28px #0006;
+  animation: appear 0.16s ease-out;
+}
+.picker button {
+  font-size: 19px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  transition: transform 0.16s;
+}
+.picker button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: #ffffff1a;
+  transform: scale(1.12);
+}
+.reaction {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  font-size: 15px;
+  padding: 2px 5px;
+  border-radius: 16px;
+  border: 2px solid var(--page-background);
+  background: #303035;
+  animation: appear 0.25s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@media (hover: none) {
+  .smile {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 850px) {
+  .features ul {
+    gap: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .features {
+    padding: 72px 0;
+    text-align: left;
+  }
+  .features h2 {
+    text-align: center;
+  }
+  .features ul {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 42px;
+  }
+  .features li {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 30% 1fr;
+    gap: 20px;
+  }
+  .features h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+  .features p {
+    text-wrap: pretty;
+    font-size: 14px;
+  }
+  .art {
+    margin-bottom: 0;
+    height: 88px;
+  }
+  .face {
+    width: min(10vw, 38px);
+    height: min(10vw, 38px);
+    border-width: 2px;
+  }
+  .send {
+    font-size: 13px;
+    gap: 4px;
+    padding: 7px 12px;
+  }
+  .send svg {
+    width: 16px;
+  }
+  .chat {
+    position: static;
+    max-width: 100px;
+    font-size: 12px;
+  }
+  .ready,
+  .answer {
+    padding: 5px 10px;
+  }
+  .smile {
+    padding-left: 3px;
+  }
+  .picker {
+    top: calc(100% + 8px);
+    bottom: auto;
+    left: 0;
+    transform: none;
+  }
+  .features li:last-child .art {
+    height: auto;
+    align-self: stretch;
+  }
+  .art:has(.picker) {
+    z-index: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .features * {
+    transition: none;
+    animation: none;
+  }
+  .send:is(:hover, :focus-visible),
+  .send:is(:hover, :focus-visible) svg,
+  .face:is(:hover, :focus-visible) {
+    transform: none;
+  }
+  .launch {
+    animation: flash 0.35s;
+  }
+  @keyframes flash {
+    50% {
+      color: var(--ot-accent);
+    }
+  }
+}

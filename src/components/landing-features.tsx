@@ -19,11 +19,14 @@ export function HowItWorks({ onMessage }: { onMessage: (video: (typeof shares)[n
                   className={styles.face}
                   aria-label={`Open ${video.friend}’s conversation`}
                   onClick={() => onMessage(video)}
-                  style={{
-                    backgroundImage: `url(/demo/avatars/${video.friend.toLowerCase()}.webp)`,
-                  }}
                 >
-                  <span>{video.friend}</span>
+                  <span
+                    className={styles.portrait}
+                    style={{
+                      backgroundImage: `url(/demo/avatars/${video.friend.toLowerCase()}.webp)`,
+                    }}
+                  />
+                  <span className={styles.name}>{video.friend}</span>
                 </button>
               ))}
             </div>
@@ -95,7 +98,9 @@ function ReactionExample() {
 
   useEffect(() => {
     if (!open) return;
-    picker.current?.querySelector('button')?.focus({ preventScroll: true });
+    const group = picker.current;
+    const current = group?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+    (current ?? group?.querySelector('button'))?.focus({ preventScroll: true });
     function dismiss(event: PointerEvent) {
       if (
         event.target instanceof Node &&
@@ -134,29 +139,36 @@ function ReactionExample() {
         <span className={styles.smile}>
           <Icon name="smile" size={18} />
         </span>
-        {reaction && (
-          <span className={styles.reaction} key={reaction}>
-            {reaction}
-          </span>
-        )}
-      </button>
-      {open && (
-        <div ref={picker} role="group" aria-label="React to Ready?" className={styles.picker}>
-          {reactions.map(([emoji, label]) => (
-            <button
-              key={emoji}
-              aria-label={label}
-              aria-pressed={reaction === emoji}
-              onClick={() => {
-                setReaction(reaction === emoji ? '' : emoji);
-                close();
-              }}
-            >
+        <span className={styles.reaction} aria-hidden="true" data-visible={Boolean(reaction)}>
+          {reactions.map(([emoji]) => (
+            <span key={emoji} data-active={reaction === emoji}>
               {emoji}
-            </button>
+            </span>
           ))}
-        </div>
-      )}
+        </span>
+      </button>
+      <div
+        ref={picker}
+        role="group"
+        aria-label="React to Ready?"
+        className={styles.picker}
+        inert={!open}
+        aria-hidden={!open}
+      >
+        {reactions.map(([emoji, label]) => (
+          <button
+            key={emoji}
+            aria-label={label}
+            aria-pressed={reaction === emoji}
+            onClick={() => {
+              setReaction(reaction === emoji ? '' : emoji);
+              close();
+            }}
+          >
+            <span>{emoji}</span>
+          </button>
+        ))}
+      </div>
       <span className={styles.answer}>Hit play!</span>
     </div>
   );

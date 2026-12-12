@@ -91,7 +91,8 @@ function Conversation({
 
 export function LandingDemo() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [selected, setSelected] = useState<Video | null>(null);
+  const [view, setView] = useState<Video | 'inbox' | null>(null);
+  const selected = view === 'inbox' ? null : view;
   const [threads, setThreads] = useState<Record<string, Thread>>(() =>
     Object.fromEntries(
       videos.map((video) => [
@@ -100,15 +101,18 @@ export function LandingDemo() {
       ]),
     ),
   );
-  function open(video: Video | null) {
-    setSelected(video);
-    if (!dialog.current?.open) dialog.current?.showModal();
-    requestAnimationFrame(() =>
-      dialog.current
-        ?.querySelector<HTMLElement>(video ? 'input' : 'nav button')
-        ?.focus({ preventScroll: true }),
-    );
-  }
+  // Show the requested view with its scroll position and focus settled before paint.
+  useLayoutEffect(() => {
+    const modal = dialog.current;
+    if (!view || !modal) return;
+    if (!modal.open) modal.showModal();
+    const log = modal.querySelector('[role="log"]');
+    if (log) revealLatest(log, false);
+    modal
+      .querySelector<HTMLElement>(view === 'inbox' ? 'nav button' : 'input')
+      ?.focus({ preventScroll: true });
+  }, [view]);
+
   function conversation(video: Video) {
     return (
       <Conversation
@@ -131,7 +135,7 @@ export function LandingDemo() {
               <Icon name="friends" size={22} />
               From your friends
             </h2>
-            <button className={styles.messages} onClick={() => open(null)}>
+            <button className={styles.messages} onClick={() => setView('inbox')}>
               <Icon name="chat" size={16} />
               Messages
             </button>
@@ -141,7 +145,7 @@ export function LandingDemo() {
               <button
                 key={video.art}
                 className={styles.video}
-                onClick={() => open(video)}
+                onClick={() => setView(video)}
                 aria-label={`Message ${video.friend} about ${video.title}`}
               >
                 <Thumbnail video={video} pinned />
@@ -162,7 +166,7 @@ export function LandingDemo() {
             </h2>
             <button
               className={styles.with}
-              onClick={() => open(party)}
+              onClick={() => setView(party)}
               aria-label={`Open Watch Party chat with ${party.friend}`}
             >
               <Avatar friend={party.friend} />
@@ -171,7 +175,7 @@ export function LandingDemo() {
             </button>
           </header>
           <div className={styles.party}>
-            <button className={styles.pick} onClick={() => open(party)}>
+            <button className={styles.pick} onClick={() => setView(party)}>
               <Thumbnail video={party} />
               <span>
                 <strong>{party.title}</strong>
@@ -183,7 +187,7 @@ export function LandingDemo() {
         </section>
         <dialog
           ref={dialog}
-          onClose={() => setSelected(null)}
+          onClose={() => setView(null)}
           className={styles.thread}
           onClick={(event) => {
             if (event.target === event.currentTarget) event.currentTarget.close();
@@ -195,7 +199,7 @@ export function LandingDemo() {
             <header>
               {selected ? (
                 <>
-                  <button onClick={() => open(null)} aria-label="All messages">
+                  <button onClick={() => setView('inbox')} aria-label="All messages">
                     <Icon name="back" />
                   </button>
                   <Avatar friend={selected.friend} />
@@ -222,7 +226,7 @@ export function LandingDemo() {
             ) : (
               <nav aria-label="Video conversations">
                 {videos.map((video) => (
-                  <button key={video.art} onClick={() => open(video)}>
+                  <button key={video.art} onClick={() => setView(video)}>
                     <Avatar friend={video.friend} />
                     <span>
                       <strong>
@@ -247,7 +251,7 @@ export function LandingDemo() {
           Interactive demo · Messages stay on this page.
         </figcaption>
       </figure>
-      <HowItWorks onMessage={open} />
+      <HowItWorks onMessage={setView} />
     </>
   );
 }

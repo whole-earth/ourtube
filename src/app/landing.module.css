@@ -1,4 +1,5 @@
 .page {
+  --ease-out: cubic-bezier(0.22, 0.68, 0.26, 1);
   --subtle: #acacb2;
   --line: #ffffff1f;
   max-width: 928px;
@@ -30,6 +31,12 @@
 .nav nav,
 .footer nav {
   gap: 30px;
+}
+.page a,
+.guide svg {
+  transition:
+    color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
 }
 .nav a:hover,
 .footer a:hover {
@@ -83,7 +90,6 @@
   padding: 0 18px;
   border-radius: 100px;
   border: 1px solid #ffffff2b;
-  transition: background 0.18s;
 }
 .actions a:hover {
   background: #232326;

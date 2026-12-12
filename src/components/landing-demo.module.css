@@ -65,6 +65,12 @@
 .with svg {
   color: var(--subtle);
 }
+.demo header button,
+.sheet nav button {
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
 .demo header button:hover,
 .thread nav button:hover {
   background: #ffffff1a;
@@ -92,9 +98,32 @@
   background-size: cover;
   box-shadow: inset 0 0 0 1px #ffffff10;
 }
-.video:hover .thumbnail,
-.pick:hover .thumbnail {
-  filter: brightness(1.08);
+/* Keep the text and sender chip crisp as the image lightens. */
+.thumbnail::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffffff0d;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+:is(.video, .pick):is(:hover, :focus-visible) .thumbnail::before {
+  opacity: 1;
+}
+:is(.video, .pick) strong,
+.note,
+.pick small {
+  transition: color 210ms var(--ease-out);
+}
+:is(.video, .pick) strong {
+  color: #eeeef0;
+}
+:is(.video, .pick):is(:hover, :focus-visible) strong {
+  color: #fff;
+}
+:is(.video, .pick):is(:hover, :focus-visible) :is(.note, small) {
+  color: #d5d5d9;
 }
 .pin {
   position: absolute;
@@ -110,6 +139,35 @@
   gap: 6px;
   backdrop-filter: blur(12px);
   box-shadow: 0 1px 5px #0003;
+  transition:
+    background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+.pin:hover,
+.video:focus-visible .pin {
+  background-color: #212124ed;
+  box-shadow:
+    0 0 0 1px #ffffff45,
+    0 2px 8px #0004;
+}
+.pin .avatar,
+.with .avatar,
+.sheet nav .avatar,
+.with svg {
+  transition:
+    transform 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pin:hover .avatar,
+  .with:hover .avatar,
+  .sheet nav button:is(:hover, :focus-visible) .avatar {
+    transform: scale(1.045);
+  }
+  .with:hover svg {
+    transform: translate(1px, -1px);
+    color: white;
+  }
 }
 .avatar {
   width: 24px;
@@ -144,9 +202,6 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-}
-.video:hover .note {
-  color: white;
 }
 .party,
 .pick {
@@ -279,10 +334,15 @@
   backdrop-filter: blur(10px);
 }
 .sheet {
+  display: flex;
+  flex-direction: column;
+  height: clamp(320px, 68dvh, 396px);
   padding: 20px;
-  overflow: hidden;
+  overflow: auto;
+  scrollbar-width: thin;
 }
 .sheet header {
+  min-height: 32px;
   gap: 10px;
   margin-bottom: 18px;
 }
@@ -308,8 +368,16 @@
   width: 100%;
   text-align: left;
 }
-.sheet nav button {
-  transition: background 0.16s;
+.sheet nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+}
+.sheet .conversation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 120px;
 }
 .sheet nav button:focus-visible {
   outline-offset: -2px;
@@ -348,7 +416,8 @@
   font-size: 12px;
 }
 .sheet .log {
-  height: clamp(102px, 21dvh, 170px);
+  flex: 1;
+  min-height: 0;
   padding: 8px 0;
   gap: 8px;
 }
@@ -380,17 +449,13 @@
   font-size: 12px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .thread[open] {
-    animation: enter 0.22s cubic-bezier(0.2, 0.8, 0.22, 1);
+  .thread[open],
+  .thread[open]::backdrop {
+    animation: fade-in 160ms var(--ease-out);
   }
-  .sheet .conversation,
-  .sheet nav {
-    animation: enter 0.18s ease-out;
-  }
-  @keyframes enter {
+  @keyframes fade-in {
     from {
       opacity: 0;
-      transform: translateY(8px) scale(0.99);
     }
   }
 }
